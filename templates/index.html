@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My tasks</title>
+    <style>
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .delete {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>My first tasks app</h1>
+    <p>backend en flask funcionando</p>
+    <ul>
+        {% for task in tasks %}
+            <li class="{% if task['done'] %} done {% endif %}">
+                {{ task["text"] }}
+                {% if not task["done"] %}
+                    <a href="/complete/{{ loop.index0 }}">Completar</a>
+                {% endif %}
+                <a href="/delete/{{ loop.index0 }}" class="delete">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <form  action="/" method="POST">
+        <input type="text" name="task" placeholder="New Task" required>
+        <button type="submit">Add</button>
+            <p>{% if message %}
+                    {{ message }}
+                {% endif %}
+            </p>
+    </form>
+</body>
+</html>
